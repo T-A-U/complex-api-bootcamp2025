@@ -1,0 +1,54 @@
+document.querySelector('button').addEventListener('click',searchAnime )
+document.querySelector(`.userInput`)
+let userInput = document.querySelector(`.userInput`)
+function searchAnime(){ 
+    const url =`https://api.jikan.moe/v4/anime?q=${userInput.value}`
+
+
+    fetch(url)
+    .then(res => res.json()) // parse response as JSON
+    .then(data => {
+    console.log(data)
+           let demographics = data.data[0].demographics[0].name
+            
+             document.querySelector('p').innerText=demographics
+             
+
+             const url2 = `https://kitsu.io/api/edge/anime?filter[categories]=`+demographics
+                fetch(url2)
+                .then(res => res.json()) // parse response as JSON
+                .then(data2 => {
+                console.log(data2)
+                let url3 = data2.links.first
+                fetch(url3)
+                .then(res => res.json())
+                .then(data3 => console.log(data3))
+                //data3.attribute has all the information i need,now use that to render things on screen like "slug" for title  
+
+
+            //  document.querySelector('img').src=data.image
+            // for (let i = 0; i < data2.data.length; i++) {
+            //     console.log(data2.data[i]);
+            //     let currentManga = data2.data[i];
+            //     let link = currentManga.links.self
+            //     console.log(link)
+            //     fetch(link)
+            //     .then(res => res.json())
+            //     .then(data3 => console.log(data3))
+            //   } 
+            //this for loop did not work
+
+            // document.querySelector('iframe').src = data.url
+           
+
+
+                })          
+
+})
+.catch(err => {
+    console.log(`error ${err}`)
+});
+
+}
+
+//now style it, made with a lot of help and it still took forever. This is frustrating.
